@@ -271,6 +271,63 @@ hl.env("QT_QPA_PLATFORMTHEME","qt6ct")
 hl.env("HYPRCURSOR_THEME","/usr/share/icons/Bibata-Modern-Classic/cursor.theme")
 hl.env("HYPRCURSOR_SIZE","24")
 
+-- SUBMAPS
+-- resize submap
+hl.bind("SUPER + R", hl.dsp.exec_cmd(
+    'hyprctl keyword "general:col.active_border rgba(fab387ff);"'
+))
+hl.bind("SUPER + R", hl.dsp.submap("resize"))
+
+hl.define_submap("resize", function()
+    hl.bind("right", hl.dsp.window.resize({ x = 15, y = 0, relative = true }), { repeating = true })
+    hl.bind("left",  hl.dsp.window.resize({ x = -15, y = 0, relative = true }), { repeating = true })
+    hl.bind("up",    hl.dsp.window.resize({ x = 0, y = -15, relative = true }), { repeating = true })
+    hl.bind("down",  hl.dsp.window.resize({ x = 0, y = 15, relative = true }), { repeating = true })
+
+    hl.bind("l", hl.dsp.window.resize({ x = 15, y = 0, relative = true }), { repeating = true })
+    hl.bind("h", hl.dsp.window.resize({ x = -15, y = 0, relative = true }), { repeating = true })
+    hl.bind("k", hl.dsp.window.resize({ x = 0, y = -15, relative = true }), { repeating = true })
+    hl.bind("j", hl.dsp.window.resize({ x = 0, y = 15, relative = true }), { repeating = true })
+
+    local reset_border = hl.dsp.exec_cmd(
+        'hyprctl keyword "general:col.active_border $color1 rgba(ffffffff) 45deg"'
+    )
+
+    hl.bind("q", reset_border)
+    hl.bind("q", hl.dsp.submap("reset"))
+
+    hl.bind("escape", reset_border)
+    hl.bind("escape", hl.dsp.submap("reset"))
+end)
+
+-- move submap
+hl.bind("SUPER + M", hl.dsp.exec_cmd(
+    'hyprctl --batch keyword "general:col.active_border rgba(f000f0ff);"'
+))
+hl.bind("SUPER + M", hl.dsp.submap("move"))
+
+hl.define_submap("move", function()
+    hl.bind("right", hl.dsp.window.move({ x = 15, y = 0, relative = true }), { repeating = true })
+    hl.bind("left",  hl.dsp.window.move({ x = -15, y = 0, relative = true }), { repeating = true })
+    hl.bind("up",    hl.dsp.window.move({ x = 0, y = -15, relative = true }), { repeating = true })
+    hl.bind("down",  hl.dsp.window.move({ x = 0, y = 15, relative = true }), { repeating = true })
+
+    hl.bind("l", hl.dsp.window.move({ x = 15, y = 0, relative = true }), { repeating = true })
+    hl.bind("h", hl.dsp.window.move({ x = -15, y = 0, relative = true }), { repeating = true })
+    hl.bind("k", hl.dsp.window.move({ x = 0, y = -15, relative = true }), { repeating = true })
+    hl.bind("j", hl.dsp.window.move({ x = 0, y = 15, relative = true }), { repeating = true })
+
+    local reset_border = hl.dsp.exec_cmd(
+        'hyprctl --batch keyword "general:col.active_border $color1 rgba(ffffffff) 45deg"'
+    )
+
+    hl.bind("q", reset_border)
+    hl.bind("q", hl.dsp.submap("reset"))
+
+    hl.bind("escape", reset_border)
+    hl.bind("escape", hl.dsp.submap("reset"))
+end)
+
 -- AUTOSTART
 local startup_apps = {
     "emacs --daemon",
