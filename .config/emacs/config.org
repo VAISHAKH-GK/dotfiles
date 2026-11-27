@@ -187,6 +187,7 @@ Line numbering and relative line numbers
   (setq evil-want-keybinding nil)
   (setq evil-want-integration t)
   (setq evil-undo-system 'undo-redo)
+  (defvar evil-mode-buffers '())
 
   :config
   (evil-mode 1))
@@ -488,6 +489,14 @@ Extra completion-at-point sources (file paths, dabbrev, etc.)
 (add-hook 'typescript-ts-mode-hook 'eglot-ensure)
 (setq treesit-font-lock-level 4)
 #+end_src
+** Markdown
+#+begin_src emacs-lisp
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode ("\\.md\\'" "\\.mdx\\'" "\\.markdown\\'")
+  :config
+  (require 'markdown-ts-mode-x))
+#+end_src
 * Sudo Edit
 #+begin_src emacs-lisp
 (use-package sudo-edit)
@@ -585,7 +594,7 @@ Extra completion-at-point sources (file paths, dabbrev, etc.)
 
 (defun kill-this-buffer-and-close-window ()
   (interactive)
-  (kill-this-buffer)
+  (kill-current-buffer)
   (evil-window-delete))
 
 (use-package general
