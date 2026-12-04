@@ -116,6 +116,11 @@ Hide things characters like === for ==code== to make org mode more beautifull
 #+begin_src emacs-lisp
 (setq org-edit-src-content-indentation 0)
 #+end_src
+** Org Toc
+#+begin_src emacs-lisp
+(use-package toc-org)
+(add-hook 'org-mode-hook 'toc-org-mode)
+#+end_src
 * UI Configuration
 ** Fonts
 
